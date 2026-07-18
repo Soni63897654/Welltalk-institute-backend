@@ -31,40 +31,89 @@
               <!-- Yahan par course ka mdi icon change kiya hai -->
               <i class="mdi mdi-book-open-page-variant menu-icon"></i>
             </a>
-            <div class="collapse" id="ui-basic">
+          <div class="collapse" id="ui-basic">
+            <ul class="nav flex-column sub-menu">
+              
+              {{-- 1. CATEGORIES MANAGEMENT --}}
+              <li class="nav-item">
+                <a class="nav-link" href="{{ route('categories.index') }}">
+                  Categories
+                </a>
+              </li>
+
+              {{-- 2. COURSES MANAGEMENT --}}
+              <li class="nav-item">
+                <a class="nav-link" href="{{ route('courses.index') }}">
+                  Courses
+                </a>
+              </li>
+
+              {{-- 3. CORE MODULES (SPECIALIZATIONS) MANAGEMENT --}}
+              <li class="nav-item">
+                <a class="nav-link" href="{{ route('specializations.index') }}">
+                  Core Modules
+                </a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link {{ request()->routeIs('transformationStages.*') ? 'active' : '' }}"
+                    href="{{ route('transformationStages.index') }}">
+                      Transformation 
+                  </a>
+              </li>
+              
+            </ul>
+          </div>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="collapse" href="#usersMenu" aria-expanded="false" aria-controls="usersMenu">
+              <span class="menu-title">Users</span>
+              <i class="mdi mdi-account-multiple menu-icon"></i>
+            </a>
+
+            <div class="collapse" id="usersMenu">
               <ul class="nav flex-column sub-menu">
+
+                <!-- USER LIST -->
                 <li class="nav-item">
-                  <a class="nav-link" href="{{ route('categories.index') }}">
-                    Categories
+                  <a class="nav-link" href="{{ route('users.index') }}">
+                    Users
                   </a>
                 </li>
+
                 <li class="nav-item">
-                  <a class="nav-link" href="{{ route('courses.index') }}">Courses</a>
+                  <a class="nav-link" href="{{ route('teachers.index') }}">
+                    Teachers
+                  </a>
                 </li>
+
+                <!-- ADD TEACHER -->
                 <li class="nav-item">
-                  <a class="nav-link" href="pages/ui-features/typography.html">Typography</a>
+                  <a class="nav-link" href="{{ route('students.index') }}">
+                    Students
+                  </a>
                 </li>
+
               </ul>
             </div>
           </li>
-           <li class="nav-item">
-              <a class="nav-link" data-bs-toggle="collapse" href="#usersMenu" aria-expanded="false" aria-controls="usersMenu">
-                <span class="menu-title">Users</span>
-                <i class="mdi mdi-account-multiple menu-icon"></i>
+          <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="collapse" href="#enrollmentMenu">
+                  <span class="menu-title">Enrollment</span>
+                  <i class="mdi mdi-book-open-page-variant menu-icon"></i>
               </a>
 
-              <div class="collapse" id="usersMenu">
-                <ul class="nav flex-column sub-menu">
+              <div class="collapse" id="enrollmentMenu">
+                  <ul class="nav flex-column sub-menu">
 
-                  <li class="nav-item">
-                    <a class="nav-link" href="{{ route('users.index') }}">
-                      User List
-                    </a>
-                  </li>
+                      <li class="nav-item">
+                          <a class="nav-link" href="{{ route('enrollments.index') }}">
+                              Enrollment List
+                          </a>
+                      </li>
 
-                </ul>
+                  </ul>
               </div>
-            </li>
+          </li>
             <li class="nav-item">
               <a class="nav-link" data-bs-toggle="collapse" href="#forms" aria-expanded="false" aria-controls="forms">
                 <span class="menu-title">Forms</span>

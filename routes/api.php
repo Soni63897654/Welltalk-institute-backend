@@ -16,7 +16,7 @@ Route::post('/register', [UserController::class, 'register']);
 Route::post('/login', [UserController::class, 'login']);
 Route::get('/user', [UserController::class, 'getUsers']);
 Route::get('/courses', [CourseController::class, 'index']);
-Route::get('/courses/{idOrSlug}', [CourseController::class, 'show']);
+Route::get('/specializations', [CourseController::class, 'specializatioList']);
 
 // ================= PROTECTED ROUTES (JWT) =================
 Route::middleware('auth:api')->group(function () {

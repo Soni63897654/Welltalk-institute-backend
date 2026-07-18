@@ -1,22 +1,28 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\AuthController;
-use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\CourseController;
-use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\{
+    AuthController,
+    UserController,
+    CategoryController,
+    CourseController,
+    DashboardController,
+    TeacherController,
+    StudentController,
+    EnrollmentController,
+    SpecializationController,
+    TransformationStageController
+};
 
 /*
 |--------------------------------------------------------------------------
 | GUEST ROUTES
 |--------------------------------------------------------------------------
 */
-
 Route::middleware('guest')->group(function () {
 
     Route::get('/', [AuthController::class, 'login'])->name('login');
-    Route::post('/login', [AuthController::class, 'loginData'])->name('login.data');
+    Route::post('/loginData', [AuthController::class, 'loginData'])->name('loginData');
 
 });
 
@@ -25,15 +31,10 @@ Route::middleware('guest')->group(function () {
 | AUTH ROUTES
 |--------------------------------------------------------------------------
 */
-
 Route::middleware('auth')->group(function () {
-
-    // Dashboard
+    
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
-    // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
     /*
     |--------------------------------------------------------------------------
     | USERS MANAGEMENT
@@ -48,6 +49,35 @@ Route::middleware('auth')->group(function () {
         Route::post('/delete', [UserController::class, 'destroy'])->name('destroy');
     });
 
+    Route::prefix('admin/teachers')->name('teachers.')->group(function () {
+        Route::get('/', [TeacherController::class, 'index'])->name('index');
+        Route::get('/fetch', [TeacherController::class, 'fetch'])->name('fetch');
+        Route::post('/store', [TeacherController::class, 'store'])->name('store');
+        Route::post('/edit', [TeacherController::class, 'edit'])->name('edit');
+        Route::post('/update', [TeacherController::class, 'update'])->name('update');
+        Route::post('/delete', [TeacherController::class, 'destroy'])->name('destroy');
+        Route::post('/status', [TeacherController::class, 'changeStatus'])->name('status');
+    });
+
+    Route::prefix('admin/students')->name('students.')->group(function () {
+        Route::get('/', [StudentController::class, 'index'])->name('index');
+        Route::get('/fetch', [StudentController::class, 'fetch'])->name('fetch');
+        Route::post('/store', [StudentController::class, 'store'])->name('store');
+        Route::post('/edit', [StudentController::class, 'edit'])->name('edit');
+        Route::post('/update', [StudentController::class, 'update'])->name('update');
+        Route::post('/delete', [StudentController::class, 'destroy'])->name('destroy');
+        Route::post('/status', [StudentController::class, 'changeStatus'])->name('status');
+    });
+
+    Route::prefix('admin/enrollments')->name('enrollments.')->group(function () {
+        Route::get('/', [EnrollmentController::class, 'index'])->name('index');
+        Route::get('/fetch', [EnrollmentController::class, 'fetch'])->name('fetch');
+        Route::post('/store', [EnrollmentController::class, 'store'])->name('store');
+        Route::post('/edit', [EnrollmentController::class, 'edit'])->name('edit');
+        Route::post('/update', [EnrollmentController::class, 'update'])->name('update');
+        Route::post('/status', [EnrollmentController::class, 'changeStatus'])->name('status');
+        Route::post('/delete', [EnrollmentController::class, 'destroy'])->name('destroy');
+    });
     /*
     |--------------------------------------------------------------------------
     | CATEGORIES MANAGEMENT
@@ -59,7 +89,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/categories/edit', [CategoryController::class, 'edit'])->name('categories.edit');
     Route::post('/categories/update', [CategoryController::class, 'update'])->name('categories.update');
     Route::post('/categories/delete', [CategoryController::class, 'destroy'])->name('categories.destroy');
-
     /*
     |--------------------------------------------------------------------------
     | COURSES MANAGEMENT
@@ -72,6 +101,24 @@ Route::middleware('auth')->group(function () {
         Route::post('/edit', [CourseController::class, 'edit'])->name('edit');
         Route::post('/update', [CourseController::class, 'update'])->name('update');
         Route::post('/destroy', [CourseController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('admin/specializations')->name('specializations.')->group(function () {
+        Route::get('/', [SpecializationController::class, 'index'])->name('index');
+        Route::get('/fetch', [SpecializationController::class, 'fetchSpecialization'])->name('fetch');
+        Route::post('/store', [SpecializationController::class, 'store'])->name('store');
+        Route::post('/edit', [SpecializationController::class, 'edit'])->name('edit');
+        Route::post('/update', [SpecializationController::class, 'update'])->name('update');
+        Route::post('/destroy', [SpecializationController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('admin/transformation-stages')->name('transformationStages.')->group(function () {
+        Route::get('/', [TransformationStageController::class, 'index'])->name('index');
+        Route::get('/fetch', [TransformationStageController::class, 'fetch'])->name('fetch');
+        Route::post('/store', [TransformationStageController::class, 'store'])->name('store');
+        Route::post('/edit', [TransformationStageController::class, 'edit'])->name('edit');
+        Route::post('/update', [TransformationStageController::class, 'update'])->name('update');
+        Route::post('/destroy', [TransformationStageController::class, 'destroy'])->name('destroy');
     });
 
 });

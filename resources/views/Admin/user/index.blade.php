@@ -1,152 +1,194 @@
 @extends('Admin.layouts.app')
-@section('title','Users')
+
+@section('title','Core Modules')
 
 @section('content')
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
-.custom-modal-card {
-    border: 1px solid #f1f1f4 !important;
-    border-radius: 16px !important;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;
-    background: #fff;
-}
+    /* Modal Card Styling */
+    .custom-modal-card {
+        border: 1px solid #f1f1f4 !important;
+        border-radius: 16px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+        background-color: #ffffff;
+    }
 
-.custom-form-label {
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: #7e8299;
-    margin-bottom: 6px;
-    display: inline-block;
-}
+    /* Labels Styling */
+    .custom-form-label {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: #7e8299;
+        margin-bottom: 6px;
+        display: inline-block;
+    }
 
-.custom-input-box {
-    border-radius: 8px !important;
-    padding: 12px 16px !important;
-    border: 1px solid #e1e3ea !important;
-}
+    /* Spacious & Rounded Input Boxes */
+    .custom-input-box {
+        display: block;
+        width: 100%;
+        padding: 12px 16px !important;
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.5;
+        color: #181c32 !important;
+        background-color: #ffffff;
+        background-clip: padding-box;
+        border: 1px solid #e1e3ea !important;
+        border-radius: 8px !important;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
 
-.custom-input-box:focus {
-    border-color: #5551E8 !important;
-    box-shadow: 0 0 0 3px rgba(85,81,232,0.1) !important;
-}
+    /* Smooth focus effect */
+    .custom-input-box:focus {
+        color: #181c32 !important;
+        background-color: #ffffff;
+        border-color: #5551E8 !important;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(85, 81, 232, 0.1) !important;
+    }
 
-/* VALIDATION STYLE */
-.invalid-feedback {
-    color: #f1416c !important;
-    font-size: 12px;
-    margin-top: 5px;
-    display: block !important;
-}
+    /* Premium Full-Width Save Button */
+    .custom-primary-btn {
+        background-color: #5551E8 !important;
+        color: #ffffff !important;
+        border-radius: 8px !important;
+        font-weight: 600;
+        border: none;
+        transition: background-color 0.2s ease;
+    }
+    .custom-primary-btn:hover {
+        background-color: #4440c4 !important;
+    }
 
-.is-invalid {
-    border-color: #f1416c !important;
-    box-shadow: 0 0 0 3px rgba(241,65,108,0.15) !important;
-}
+    /* Precise Close Button Layout */
+    .visual-close-btn {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        z-index: 2;
+    }
 
-.custom-primary-btn {
-    background: #5551E8 !important;
-    color: #fff !important;
-    border-radius: 8px !important;
-    font-weight: 600;
-}
+    /* Clean Error Messaging Layout */
+    .invalid-feedback {
+        color: #f1416c !important;
+        font-size: 0.825rem;
+        margin-top: 5px;
+        font-weight: 500;
+        display: block; /* jQuery Validate और AJAX एरर्स दोनों के लिए ब्लॉक */
+    }
+    .is-invalid {
+        border-color: #f1416c !important;
+    }
 </style>
 
 <div class="container mt-3">
-
-    <div class="card shadow-sm border-0">
+    <div class="card shadow-sm border-0" style="border-radius: 12px;">
 
         {{-- HEADER --}}
-        <div class="card-header bg-white d-flex justify-content-between align-items-center">
-            <h5 class="mb-0 fw-bold">User List</h5>
-
-            <button class="btn btn-primary btn-sm px-3" onclick="openModal()">
-                <i class="fa fa-plus me-1"></i> Add User
-            </button>
+        <div class="card-header bg-white py-3" style="border-bottom: 1px solid #f1f1f4;">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold text-dark">Core Modules (Specializations)</h5>
+                <button class="btn btn-primary btn-sm px-3" style="border-radius: 6px;" onclick="openModal()">
+                    <i class="fa fa-plus me-1"></i> Add Module
+                </button>
+            </div>
         </div>
 
-        {{-- SEARCH --}}
-        <div class="p-3 text-end">
-            <input type="text" id="search"
-                   class="form-control d-inline-block"
-                   style="width: 250px; border-radius: 6px;"
-                   placeholder="Search user...">
-        </div>
+        {{-- BODY --}}
+        <div class="card-body">
 
-        {{-- TABLE --}}
-        <div class="table-responsive px-3">
-            <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th width="150">Action</th>
-                    </tr>
-                </thead>
-                <tbody id="userTableBody"></tbody>
-            </table>
-        </div>
+            {{-- SEARCH --}}
+            <div class="d-flex justify-content-end mb-3">
+                <div style="width: 300px;">
+                    <input type="text"
+                        id="search"
+                        class="form-control form-control-sm px-3 py-2"
+                        style="border-radius: 6px; border: 1px solid #e1e3ea;"
+                        placeholder="Search title...">
+                </div>
+            </div>
 
-        {{-- PAGINATION --}}
-        <div class="d-flex justify-content-end p-3">
-            <div id="pagination"></div>
-        </div>
+            {{-- TABLE --}}
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle" style="border-color: #f1f1f4;">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="70" class="text-center">Image</th>
+                            <th>Title</th>
+                            <th width="120" class="text-center">Icon</th>
+                            <th>Description</th>
+                            <th width="120" class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="specializationTableBody"></tbody>
+                </table>
+            </div>
 
+            {{-- PAGINATION --}}
+            <div class="d-flex justify-content-end mt-3">
+                <div id="pagination"></div>
+            </div>
+
+        </div>
     </div>
 </div>
 
 {{-- MODAL --}}
-<div class="modal fade" id="userModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
+<div class="modal fade" id="specializationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content custom-modal-card">
 
-            <div class="modal-header border-0 pt-4 px-4 position-relative">
-                <h5 id="modalTitle" class="w-100 text-center fw-bold">Add User</h5>
-                <button class="btn-close position-absolute end-0 top-0 m-3"
-                        data-bs-dismiss="modal"></button>
+            <div class="modal-header border-0 pb-0 pt-4 px-4 position-relative">
+                <h5 id="modalTitle" class="modal-title fs-5 fw-bold text-dark w-100 text-center">Add Module</h5>
+                <button type="button" class="btn-close m-0 visual-close-btn" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
-            {{-- FORM START --}}
-            <form id="userForm" onsubmit="return false;">
-            <div class="modal-body p-4">
+            <form id="specializationForm" onsubmit="return false;" enctype="multipart/form-data" novalidate>
+                <div class="modal-body p-4">
+                    <input type="hidden" id="specialization_id" name="id">
 
-                <input type="hidden" id="user_id">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="custom-form-label" for="title">Module Title <span class="text-danger">*</span></label>
+                            <input type="text" id="title" name="title" class="form-control custom-input-box" placeholder="e.g., Stage Fear Removal">
+                            <div class="invalid-feedback" id="error-title"></div>
+                        </div>
 
-                <div class="mb-3">
-                    <label class="custom-form-label">Name</label>
-                    <input type="text" id="name" name="name" class="form-control custom-input-box">
+                        <div class="col-md-6 mb-4">
+                            <label class="custom-form-label" for="icon_class">Icon Class <span class="text-danger">*</span></label>
+                            <input type="text" id="icon_class" name="icon_class" class="form-control custom-input-box" placeholder="e.g., fa-bolt, fa-microphone-lines">
+                            <div class="invalid-feedback" id="error-icon_class"></div>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center mb-4">
+                        <div class="col-md-9">
+                            <label class="custom-form-label" for="image">Module Cover Image <span class="text-danger">*</span></label>
+                            <input type="file" id="image" name="image" class="form-control custom-input-box" accept="image/*">
+                            <div class="invalid-feedback" id="error-image"></div>
+                        </div>
+                        <div class="col-md-3 text-center pt-3">
+                            <div id="image_preview_container" style="display: none;">
+                                <img id="image_preview" src="" alt="Preview" style="max-width: 100%; max-height: 75px; border-radius: 6px; border: 1px solid #e1e3ea;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="custom-form-label" for="description">Description <span class="text-danger">*</span></label>
+                        <textarea id="description" name="description" class="form-control custom-input-box" rows="4" placeholder="Enter core features..."></textarea>
+                        <div class="invalid-feedback" id="error-description"></div>
+                    </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="custom-form-label">Email</label>
-                    <input type="email" id="email" name="email" class="form-control custom-input-box">
+                <div class="modal-footer border-0 pt-0 pb-4 px-4 justify-content-center">
+                    <button type="submit" class="btn custom-primary-btn w-10 py-2" onclick="saveSpecialization()">
+                        <i class="fa fa-save me-1"></i> Save Module
+                    </button>
                 </div>
-
-                <div class="mb-3">
-                    <label class="custom-form-label">Password</label>
-                    <input type="password" id="password" name="password" class="form-control custom-input-box"
-                           placeholder="Leave blank for update">
-                </div>
-
-                <div class="mb-3">
-                    <label class="custom-form-label">Role</label>
-                    <select id="role_id" name="role_id" class="form-control custom-input-box">
-                        <option value="">Select Role</option>
-                        @foreach($roles as $role)
-                            <option value="{{ $role->id }}">{{ $role->role_name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-            </div>
-
-            <div class="modal-footer border-0 pb-4 px-4">
-                <button type="button" class="btn custom-primary-btn w-100 py-2" onclick="saveUser()">
-                    <i class="fa fa-save me-1"></i> Save User
-                </button>
-            </div>
             </form>
-
         </div>
     </div>
 </div>
@@ -154,221 +196,228 @@
 @endsection
 
 @push('scripts')
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/additional-methods.min.js"></script>
 
 <script>
-
 let validator;
 
-$(document).ready(function () {
+$(document).ready(function() {
+    loadSpecializations();
 
-    loadUsers();
-
+    /* SEARCH */
     $('#search').on('keyup', function () {
-        loadUsers(1);
+        loadSpecializations(1);
     });
 
-    initValidation();
+    /* LIVE PREVIEW */
+    $('#image').on('change', function() {
+        let file = this.files[0];
+        if (file) {
+            // फ़ाइल चुनते ही पुराना पुराना एरर छुपा दें
+            $('#image').removeClass('is-invalid');
+            $('#error-image').text('').hide();
 
-    $('#userModal').on('hidden.bs.modal', function () {
-        resetForm();
-        validator.resetForm();
-        $(".form-control").removeClass("is-invalid");
+            let reader = new FileReader();
+            reader.onload = function(e) {
+                $('#image_preview').attr('src', e.target.result);
+                $('#image_preview_container').show();
+            }
+            reader.readAsDataURL(file);
+        }
     });
-});
 
-/* ================= VALIDATION ================= */
-function initValidation()
-{
-    validator = $("#userForm").validate({
+    /* JQUERY VALIDATION CONFIGURATION */
+    validator = $("#specializationForm").validate({
         rules: {
-            name: {
-                required: true,
-                minlength: 3
-            },
-            email: {
-                required: true,
-                email: true
-            },
-            role_id: {
-                required: true
-            },
-            password: {
-                minlength: 6
+            title: { required: true, minlength: 3 },
+            icon_class: { required: true },
+            description: { required: true, minlength: 10 },
+            image: {
+                required: function() {
+                    return $('#specialization_id').val() === '';
+                }
             }
         },
         messages: {
-            name: {
-                required: "Name is required",
-                minlength: "Minimum 3 characters required"
-            },
-            email: {
-                required: "Email is required",
-                email: "Enter valid email"
-            },
-            role_id: {
-                required: "Role is required"
-            },
-            password: {
-                minlength: "Minimum 6 characters required"
-            }
+            title: { required: "Please enter the title." },
+            icon_class: { required: "Please enter a font-awesome class name." },
+            description: { required: "Please enter description." },
+            image: { required: "Please upload a cover image." }
         },
-        errorElement: "div",
-        errorClass: "invalid-feedback",
+        errorElement: 'div',
+        errorClass: 'invalid-feedback',
         highlight: function (element) {
-            $(element).addClass("is-invalid");
+            $(element).addClass('is-invalid');
         },
         unhighlight: function (element) {
-            $(element).removeClass("is-invalid");
+            $(element).removeClass('is-invalid');
         },
         errorPlacement: function (error, element) {
             error.insertAfter(element);
         }
     });
-}
 
-/* ================= RESET ================= */
-function resetForm()
-{
-    $('#user_id').val('');
-    $('#userForm')[0].reset();
-}
+    /* RESET MODAL ON CLOSE */
+    $('#specializationModal').on('hidden.bs.modal', function () {
+        $('#specializationForm')[0].reset();
+        $('.invalid-feedback').text('').hide(); // सारे एरर टेक्स्ट साफ़ करें
+        $('.custom-input-box').removeClass('is-invalid');
+        $('#image_preview').attr('src', '');
+        $('#image_preview_container').hide();
+    });
+});
 
-/* ================= LOAD USERS ================= */
-function loadUsers(page = 1)
+/* LOAD DATA */
+function loadSpecializations(page = 1)
 {
     $.ajax({
-        url: "{{ route('users.fetch') }}",
+        url: "{{ route('specializations.fetch') }}",
         type: "GET",
-        data: {
-            search: $('#search').val(),
-            page: page
-        },
-        success: function (res) {
-
+        data: { search: $('#search').val(), page: page },
+        success: function (response) {
             let rows = '';
-            let users = res.data ?? [];
-
-            if (users.length === 0) {
-                rows = `<tr><td colspan="4" class="text-center text-muted py-3">No users found</td></tr>`;
+            if (response.data.length === 0) {
+                rows = `<tr><td colspan="5" class="text-center text-muted py-4">No modules found</td></tr>`;
             } else {
-
-                $.each(users, function (i, user) {
+                $.each(response.data, function (i, spec) {
+                    let specImageHtml = `<img src="${spec.image_url}" style="width: 50px; height: 35px; object-fit: cover; border-radius: 4px; border: 1px solid #e1e3ea;">`;
+                    
+                    // 🎯 [FA FA ICON RENDER]: यहाँ डेटाबेस का आइकॉन लाइव स्क्रीन पर चमकेगा
+                    let iconHtml = `<div class="text-center text-primary fs-5"><i class="${spec.icon_class}"></i><br><small class="text-muted d-block" style="font-size:0.72rem">${spec.icon_class}</small></div>`;
 
                     rows += `
                         <tr>
-                            <td>${user.name}</td>
-                            <td>${user.email}</td>
-                            <td>${user.role ? user.role.role_name : '-'}</td>
-                            <td>
-                                <button class="btn btn-info btn-sm text-white" onclick="editUser(${user.id})">
-                                    <i class="fa fa-edit"></i>
-                                </button>
-
-                                <button class="btn btn-danger btn-sm" onclick="deleteUser(${user.id})">
-                                    <i class="fa fa-trash"></i>
-                                </button>
+                            <td class="text-center">${specImageHtml}</td>
+                            <td><strong>${spec.title}</strong></td>
+                            <td>${iconHtml}</td>
+                            <td><p class="mb-0 text-muted small">${spec.description}</p></td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-info text-white me-1" onclick="editSpecialization(${spec.id})"><i class="fa fa-edit"></i></button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteSpecialization(${spec.id})"><i class="fa fa-trash"></i></button>
                             </td>
                         </tr>
                     `;
                 });
             }
-
-            $('#userTableBody').html(rows);
-            renderPagination(res);
+            $('#specializationTableBody').html(rows);
+            renderPagination(response);
         }
     });
 }
 
-/* ================= PAGINATION ================= */
-function renderPagination(res)
-{
+/* PAGINATION ENGINE */
+function renderPagination(response) {
     let html = '';
-    for (let i = 1; i <= res.last_page; i++) {
-        html += `<button class="btn btn-sm btn-light me-1" onclick="loadUsers(${i})">${i}</button>`;
+    if (response.current_page > 1) {
+        html += `<button class="btn btn-sm btn-light me-1" onclick="loadSpecializations(${response.current_page - 1})"><i class="fa fa-angle-left"></i></button>`;
+    }
+    for (let i = 1; i <= response.last_page; i++) {
+        html += `<button class="btn btn-sm ${i === response.current_page ? 'btn-primary' : 'btn-light'} me-1" onclick="loadSpecializations(${i})">${i}</button>`;
+    }
+    if (response.current_page < response.last_page) {
+        html += `<button class="btn btn-sm btn-light" onclick="loadSpecializations(${response.current_page + 1})"><i class="fa fa-angle-right"></i></button>`;
     }
     $('#pagination').html(html);
 }
 
-/* ================= OPEN MODAL ================= */
-function openModal()
-{
-    resetForm();
-    validator.resetForm();
-    $(".form-control").removeClass("is-invalid");
-
-    $('#modalTitle').text('Add User');
-    $('#userModal').modal('show');
+function openModal() {
+    $('#specialization_id').val('');
+    $('#specializationForm')[0].reset();
+    $('#modalTitle').text('Add Module');
+    $('#specializationModal').modal('show');
 }
 
-/* ================= SAVE ================= */
-function saveUser()
+/* 🎯 STORE & UPDATE ENGINE (WITH AUTOMATIC IMAGE ERROR HANDLING) */
+function saveSpecialization()
 {
-    if (!$("#userForm").valid()) return;
+    if (!$("#specializationForm").valid()) {
+        return false; 
+    }
 
-    let id = $('#user_id').val();
-    let url = id ? "{{ route('users.update') }}" : "{{ route('users.store') }}";
+    // पुराने सर्वर एरर्स को साफ़ करें
+    $('.invalid-feedback').text('').hide();
+    $('.custom-input-box').removeClass('is-invalid');
 
-    $.post(url, {
-        id: id,
-        name: $('#name').val(),
-        email: $('#email').val(),
-        password: $('#password').val(),
-        role_id: $('#role_id').val(),
-        _token: $('meta[name="csrf-token"]').attr('content')
-    }, function (res) {
+    let id = $('#specialization_id').val();
+    let url = id ? "{{ route('specializations.update') }}" : "{{ route('specializations.store') }}";
 
-        $('#userModal').modal('hide');
-        loadUsers();
+    let formData = new FormData($('#specializationForm')[0]);
+    formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
 
-        Swal.fire('Success', res.message, 'success');
-    });
-}
-
-/* ================= EDIT ================= */
-function editUser(id)
-{
-    $.post("{{ route('users.edit') }}", {
-        id: id,
-        _token: $('meta[name="csrf-token"]').attr('content')
-    }, function (res) {
-
-        let user = res.data;
-
-        $('#user_id').val(user.id);
-        $('#name').val(user.name);
-        $('#email').val(user.email);
-        $('#role_id').val(user.role_id);
-
-        $('#modalTitle').text('Edit User');
-        $('#userModal').modal('show');
-    });
-}
-
-/* ================= DELETE ================= */
-function deleteUser(id)
-{
-    Swal.fire({
-        title: 'Are you sure?',
-        icon: 'warning',
-        showCancelButton: true
-    }).then((result) => {
-
-        if (result.isConfirmed) {
-
-            $.post("{{ route('users.destroy') }}", {
-                id: id,
-                _token: $('meta[name="csrf-token"]').attr('content')
-            }, function (res) {
-
-                loadUsers();
-                Swal.fire('Deleted', res.message, 'success');
-            });
+    $.ajax({
+        url: url,
+        type: "POST",
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function (res) {
+            $('#specializationModal').modal('hide');
+            loadSpecializations();
+            Swal.fire('Success', res.message, 'success');
+        },
+        error: function (xhr) {
+            // 🎯 [BACKEND/IMAGE ERROR CATCHER]: अगर इमेज का साइज 2MB से बड़ा हुआ या फ़ॉर्मेट गलत हुआ
+            if (xhr.status === 422) {
+                let errors = xhr.responseJSON.errors;
+                $.each(errors, function (key, messages) {
+                    // इनपुट बॉक्स को लाल करें
+                    $(`#${key}`).addClass('is-invalid');
+                    // एरर मैसेज को सम्बंधित डिब में दिखाएँ
+                    $(`#error-${key}`).text(messages[0]).show();
+                });
+            } else {
+                Swal.fire('Error', 'Something went wrong on the server.', 'error');
+            }
         }
     });
 }
 
-</script>
+/* EDIT */
+function editSpecialization(id)
+{
+    $.post("{{ route('specializations.edit') }}", {
+        id: id,
+        _token: $('meta[name="csrf-token"]').attr('content')
+    }, function (spec) {
+        $('#specialization_id').val(spec.id);
+        $('#title').val(spec.title);
+        $('#icon_class').val(spec.icon_class);
+        $('#description').val(spec.description);
 
+        let previewSrc = spec.image 
+            ? '/uploads/specializations/' + spec.image 
+            : '/assets/images/course-placeholder/default.png';
+
+        $('#image_preview').attr('src', previewSrc);
+        $('#image_preview_container').show();
+
+        $('#modalTitle').text('Edit Module');
+        $('#specializationModal').modal('show');
+    });
+}
+
+/* DELETE */
+function deleteSpecialization(id)
+{
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "This action cannot be undone",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.post("{{ route('specializations.destroy') }}", {
+                id: id,
+                _token: $('meta[name="csrf-token"]').attr('content')
+            }, function (res) {
+                loadSpecializations();
+                Swal.fire('Deleted!', res.message, 'success');
+            });
+        }
+    });
+}
+</script>
 @endpush

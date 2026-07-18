@@ -63,4 +63,8 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->belongsTo(Role::class, 'role_id', 'id');
     }
+    public function teacher()
+    {
+        return $this->hasOne(Teacher::class);
+    }
 }

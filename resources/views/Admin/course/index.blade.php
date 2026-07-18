@@ -177,13 +177,11 @@
                             <input type="text" id="title" name="title" class="form-control custom-input-box" placeholder="e.g., English Grammar Masterclass">
                         </div>
                     </div>
-
                     <div class="row">
                         <div class="col-md-6 mb-4">
                             <label class="custom-form-label" for="instructor_name">Instructor Name <span class="text-danger">*</span></label>
                             <input type="text" id="instructor_name" name="instructor_name" class="form-control custom-input-box" placeholder="e.g., John Doe">
                         </div>
-
                         <div class="col-md-3 mb-4">
                             <label class="custom-form-label" for="price">Price <span class="text-danger">*</span></label>
                             <input type="number" id="price" name="price" class="form-control custom-input-box" placeholder="0.00" min="0" step="0.01">
